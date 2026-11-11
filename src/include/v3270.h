@@ -75,7 +75,11 @@
 
  G_BEGIN_DECLS
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270				(v3270_get_type ())
+#else
+ #define GTK_TYPE_V3270				(v3270_terminal_get_type ())
+#endif
  #define GTK_V3270(obj)				(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270, v3270))
  #define GTK_V3270_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270, v3270Class))
  #define GTK_IS_V3270(obj)			(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270))
@@ -96,6 +100,15 @@
 #endif // !GTK(3,0,0)
 
 
+/**
+ * v3270:
+ *
+ * GTK widget that presents a TN3270 terminal.
+ *
+ * A terminal is created with v3270_new(). v3270_set_url() selects the host
+ * and v3270_reconnect() opens the connection. The lib3270 session owned by
+ * the widget is available from v3270_get_session().
+ */
  typedef struct _v3270			v3270;
  typedef struct _v3270Class		v3270Class;
 
@@ -181,14 +194,53 @@
     #define v3270char void
  #endif // v3270_char
 
+/**
+ * v3270_new:
+ *
+ * Creates a new TN3270 terminal widget.
+ *
+ * Returns: (transfer full): a new #v3270
+ */
  LIB3270_EXPORT GtkWidget		* v3270_new(void);
+#ifndef __GI_SCANNER__
  LIB3270_EXPORT GType 			  v3270_get_type(void);
+#else
+ LIB3270_EXPORT GType 			  v3270_terminal_get_type(void);
+#endif
  LIB3270_EXPORT void		  	  v3270_reload(GtkWidget * widget);
  LIB3270_EXPORT void			  v3270_set_font_family(GtkWidget *widget, const gchar *name);
  LIB3270_EXPORT const gchar		* v3270_get_font_family(GtkWidget *widget);
+/**
+ * v3270_get_session:
+ * @widget: a #v3270
+ *
+ * Gets the lib3270 session owned by @widget.
+ *
+ * Returns: (transfer none) (nullable): the session handle
+ */
  LIB3270_EXPORT H3270			* v3270_get_session(GtkWidget *widget);
+/**
+ * v3270_is_connected:
+ * @widget: a #v3270
+ *
+ * Returns: %TRUE when @widget has a host connection
+ */
  LIB3270_EXPORT gboolean		  v3270_is_connected(GtkWidget *widget);
+/**
+ * v3270_reconnect:
+ * @widget: a #v3270
+ *
+ * Connects @widget using the URL set with v3270_set_url().
+ *
+ * Returns: zero on success, or a negative error code
+ */
  LIB3270_EXPORT int				  v3270_reconnect(GtkWidget *widget);
+/**
+ * v3270_disconnect:
+ * @widget: a #v3270
+ *
+ * Closes the host connection owned by @widget.
+ */
  LIB3270_EXPORT void			  v3270_disconnect(GtkWidget *widget);
  LIB3270_EXPORT int				  v3270_set_host_charset(GtkWidget *widget, const gchar *name);
 
@@ -228,7 +280,20 @@
  LIB3270_EXPORT int				  v3270_set_host_type(GtkWidget *widget, LIB3270_HOST_TYPE type);
  LIB3270_EXPORT int				  v3270_set_host_type_by_name(GtkWidget *widget, const char *name);
 
+/**
+ * v3270_set_url:
+ * @widget: a #v3270
+ * @uri: (nullable): host URL, such as `tn3270://host:23`
+ *
+ * Sets the host URL used by the next v3270_reconnect().
+ */
  LIB3270_EXPORT void			  v3270_set_url(GtkWidget *widget, const gchar *uri);
+/**
+ * v3270_get_url:
+ * @widget: a #v3270
+ *
+ * Returns: (transfer none) (nullable): the current host URL
+ */
  LIB3270_EXPORT const gchar		* v3270_get_url(GtkWidget *widget);
 
  LIB3270_EXPORT const char		* v3270_get_associated_luname(const GtkWidget *widget);

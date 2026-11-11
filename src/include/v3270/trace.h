@@ -37,7 +37,11 @@
 
  G_BEGIN_DECLS
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_TRACE				(V3270Trace_get_type ())
+#else
+ #define GTK_TYPE_V3270_TRACE				(v3270_trace_get_type ())
+#endif
  #define GTK_V3270_TRACE(obj)				(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_TRACE, V3270Trace))
  #define GTK_V3270_TRACE_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_TRACE, V3270TraceClass))
  #define GTK_IS_V3270_TRACE(obj)			(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_TRACE))
@@ -47,7 +51,11 @@
  typedef struct _V3270Trace		  	  V3270Trace;
  typedef struct _V3270TraceClass	  V3270TraceClass;
 
+#ifndef __GI_SCANNER__
  LIB3270_EXPORT GType				  V3270Trace_get_type(void);
+#else
+ LIB3270_EXPORT GType				  v3270_trace_get_type(void);
+#endif
 
  LIB3270_EXPORT gboolean			  v3270_get_trace(GtkWidget *terminal);
  LIB3270_EXPORT void				  v3270_set_trace(GtkWidget *terminal, gboolean trace);

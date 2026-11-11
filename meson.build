@@ -243,6 +243,7 @@ lib_src = [
 	'src/selection/' + host_machine.system() + '/paste.c',
 	'src/terminal/' + host_machine.system() + '/init.c',
 	'src/terminal/' + host_machine.system() + '/iosource.c',
+	'src/introspection.c',
 ]
 
 if host_machine.system() == 'windows'
@@ -517,4 +518,68 @@ install_data(
 	'conf/colors.conf',
 	install_dir: get_option('datadir') + '/' + lib3270.get_variable('product_name')
 )
+
+#
+# GObject introspection and gtk-doc.
+# Both need to run the built library, so they are skipped for cross builds.
+#
+v3270_gir_built = false
+
+if not meson.is_cross_build()
+
+  gir_dep = dependency('gobject-introspection-1.0', required: get_option('introspection'))
+  if gir_dep.found()
+    python3 = find_program('python3', required: true)
+    v3270_gir = gnome.generate_gir(
+      dynamic,
+      sources: [
+        'src/include/v3270.h',
+        'src/include/v3270/actions.h',
+        'src/include/v3270/accessible.h',
+        'src/include/v3270/colorscheme.h',
+        'src/include/v3270/dialogs.h',
+        'src/include/v3270/filetransfer.h',
+        'src/include/v3270/ftprogress.h',
+        'src/include/v3270/print.h',
+        'src/include/v3270/security.h',
+        'src/include/v3270/selection.h',
+        'src/include/v3270/settings.h',
+        'src/include/v3270/settings/url.h',
+        'src/include/v3270/toggle.h',
+        'src/include/v3270/tools.h',
+        'src/include/v3270/trace.h',
+      ],
+      namespace: 'V3270',
+      nsversion: libversion,
+      identifier_prefix: 'V3270',
+      symbol_prefix: 'v3270',
+      includes: 'Gtk-3.0',
+      header: 'v3270.h',
+      export_packages: meson.project_name(),
+      install: true,
+      extra_args: [
+        '--identifier-filter-cmd=@0@ @1@'.format(
+          python3.full_path(),
+          meson.project_source_root() / 'docs/reference/identifier-filter.py',
+        ),
+      ],
+    )
+    v3270_gir_built = true
+  endif
+
+  gtkdoc_scan = find_program('gtkdoc-scan', required: get_option('gtk_doc'))
+  if gtkdoc_scan.found()
+    subdir('docs/reference')
+  endif
+
+else
+
+  if get_option('introspection').enabled()
+    error('GObject introspection cannot be cross-compiled')
+  endif
+  if get_option('gtk_doc').enabled()
+    error('gtk-doc cannot be cross-compiled')
+  endif
+
+endif
 

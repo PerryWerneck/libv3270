@@ -32,6 +32,7 @@
  #define V3270_DIALOGS_H_INCLUDED 1
 
  #include <gtk/gtk.h>
+ #include <lib3270.h>
 
  G_BEGIN_DECLS
 

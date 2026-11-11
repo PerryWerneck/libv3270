@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+               "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd"
+[
+  <!ENTITY % local.common.attrib "xmlns:xi  CDATA  #FIXED 'http://www.w3.org/2003/XInclude'">
+]>
+<book id="index" xmlns:xi="http://www.w3.org/2003/XInclude">
+  <bookinfo>
+    <title>v3270 Reference Manual</title>
+    <releaseinfo>
+      Documentation for the v3270 GTK TN3270 terminal widget.
+    </releaseinfo>
+  </bookinfo>
+
+  <chapter id="terminal">
+    <title>Terminal widget</title>
+    <xi:include href="xml/v3270.xml"/>
+  </chapter>
+
+  <chapter id="actions">
+    <title>Actions</title>
+    <xi:include href="xml/v3270-actions.xml"/>
+  </chapter>
+
+  <chapter id="settings">
+    <title>Settings</title>
+    <xi:include href="xml/v3270-settings.xml"/>
+  </chapter>
+
+  <chapter id="selection">
+    <title>Selection</title>
+    <xi:include href="xml/v3270-selection.xml"/>
+  </chapter>
+
+  <chapter id="trace">
+    <title>Trace</title>
+    <xi:include href="xml/v3270-trace.xml"/>
+  </chapter>
+
+  <chapter id="file-transfer">
+    <title>File transfer</title>
+    <xi:include href="xml/v3270-filetransfer.xml"/>
+  </chapter>
+
+  <chapter id="printing">
+    <title>Printing</title>
+    <xi:include href="xml/v3270-print.xml"/>
+  </chapter>
+
+  <chapter id="dialogs">
+    <title>Dialogs</title>
+    <xi:include href="xml/v3270-dialogs.xml"/>
+  </chapter>
+
+  <chapter id="object-hierarchy">
+    <title>Object Hierarchy</title>
+    <xi:include href="xml/tree_index.sgml"/>
+  </chapter>
+
+  <index id="api-index-full">
+    <title>API Index</title>
+    <xi:include href="xml/api-index-full.xml"><xi:fallback/></xi:include>
+  </index>
+
+  <index id="api-index-deprecated" role="deprecated">
+    <title>Index of deprecated API</title>
+    <xi:include href="xml/api-index-deprecated.xml"><xi:fallback/></xi:include>
+  </index>
+
+  <xi:include href="xml/annotation-glossary.xml"><xi:fallback/></xi:include>
+</book>

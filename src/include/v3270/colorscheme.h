@@ -35,7 +35,11 @@
 
 /*--[ Color Scheme Widget ]--------------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_COLOR_SCHEME				(V3270ColorScheme_get_type())
+#else
+ #define GTK_TYPE_V3270_COLOR_SCHEME				(v3270_color_scheme_get_type())
+#endif
  #define GTK_V3270_COLOR_SCHEME(obj)				(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_COLOR_SCHEME, V3270ColorScheme))
  #define GTK_V3270_COLOR_SCHEME_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_COLOR_SCHEME, V3270ColorSchemeClass))
  #define GTK_IS_V3270_COLOR_SCHEME(obj)				(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_COLOR_SCHEME))
@@ -47,7 +51,11 @@
 
 /*--[ Color Selection Widget ]-----------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_COLOR_SELECTION					(V3270ColorSelection_get_type())
+#else
+ #define GTK_TYPE_V3270_COLOR_SELECTION					(v3270_color_selection_get_type())
+#endif
  #define GTK_V3270_COLOR_SELECTION(obj)					(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_COLOR_SELECTION, V3270ColorSelection))
  #define GTK_V3270_COLOR_SELECTION_CLASS(klass)			(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_COLOR_SELECTION, V3270ColorSelectionClass))
  #define GTK_IS_V3270_COLOR_SELECTION(obj)				(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_COLOR_SELECTION))
@@ -58,6 +66,14 @@
  typedef struct _V3270ColorSelectionClass	V3270ColorSelectionClass;
 
 /*--[ Prototipes ]-----------------------------------------------------------------------------------*/
+
+#ifndef __GI_SCANNER__
+ LIB3270_EXPORT GType V3270ColorScheme_get_type(void);
+ LIB3270_EXPORT GType V3270ColorSelection_get_type(void);
+#else
+ LIB3270_EXPORT GType v3270_color_scheme_get_type(void);
+ LIB3270_EXPORT GType v3270_color_selection_get_type(void);
+#endif
 
  LIB3270_EXPORT GtkWidget	* v3270_color_scheme_new();
  LIB3270_EXPORT void 		  v3270_color_scheme_set_rgba(GtkWidget *widget, const GdkRGBA *colors);
