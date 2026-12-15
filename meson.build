@@ -84,7 +84,12 @@ subdir('po')
 #
 # Dependencies
 #
-lib3270 = dependency('lib3270', fallback: [ 'lib3270', 'dynamic_library' ])
+lib3270 = dependency(
+	'lib3270', 
+	version:  ['>= 5.0', '< 5.6'],
+	fallback: [ 'lib3270', 'dynamic_library' ]
+)
+
 m_dep = cc.find_library('m', required: false)
 gtk = dependency('gtk+-3.0')
 gmodule = dependency('gmodule-2.0')
