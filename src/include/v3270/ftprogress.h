@@ -36,7 +36,11 @@
 
 	G_BEGIN_DECLS
 
+#ifndef __GI_SCANNER__
 	#define GTK_TYPE_V3270FTPROGRESS			(v3270ftprogress_get_type ())
+#else
+	#define GTK_TYPE_V3270FTPROGRESS			(v3270_ft_progress_get_type ())
+#endif
 	#define GTK_V3270FTPROGRESS(obj)			(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270FTPROGRESS, v3270ftprogress))
 	#define GTK_V3270FTPROGRESS_CLASS(klass)	(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270FTPROGRESS, v3270ftprogressClass))
 	#define GTK_IS_V3270FTPROGRESS(obj)			(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270FTPROGRESS))
@@ -46,11 +50,15 @@
 	typedef struct _v3270ftprogress			v3270ftprogress;
 	typedef struct _v3270ftprogressClass	v3270ftprogressClass;
 
-	GtkWidget			* v3270ftprogress_new(void);
+	LIB3270_EXPORT GtkWidget	* v3270ftprogress_new(void);
 
-	GType      			  v3270ftprogress_get_type(void);
+#ifndef __GI_SCANNER__
+	LIB3270_EXPORT GType		  v3270ftprogress_get_type(void);
+#else
+	LIB3270_EXPORT GType		  v3270_ft_progress_get_type(void);
+#endif
 
-	void				  v3270ftprogress_set_header(GtkWidget *widget, const gchar *status);
+	LIB3270_EXPORT void			  v3270ftprogress_set_header(GtkWidget *widget, const gchar *status);
 
 
 	G_END_DECLS

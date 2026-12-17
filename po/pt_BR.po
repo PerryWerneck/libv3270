@@ -5,19 +5,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pw3270 5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-11 05:58-0300\n"
-"PO-Revision-Date: 2021-11-22 22:07-0300\n"
+"POT-Creation-Date: 2026-11-10 22:06-0300\n"
+"PO-Revision-Date: 2025-06-29 21:46-0300\n"
 "Last-Translator: Perry Werneck <perry.werneck@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <perry.werneck@gmail.com>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-Language: Portuguese\n"
-"X-Poedit-Country: BRAZIL\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"Plural-Forms: nplurals=2; plural=(n > 1)\n"
-"X-Generator: Gtranslator 3.38.0\n"
+"X-Generator: Poedit 3.6\n"
 
 #: src/dialogs/font/chooser.c:267
 msgid "Available fonts"
@@ -40,13 +38,13 @@ msgid "Font"
 msgstr "Fonte"
 
 #: src/dialogs/linux/select.c:51 src/dialogs/linux/select.c:77
-#: src/dialogs/load.c:204 src/dialogs/macos/select.c:51
-#: src/dialogs/macos/select.c:77 src/dialogs/popups.c:192
+#: src/dialogs/load.c:204 src/dialogs/popups.c:192
 #: src/dialogs/print/settingsdialog.c:412
 #: src/dialogs/print/settingsdialog.c:431 src/dialogs/save/save.c:341
 #: src/dialogs/settings/dialog.c:203 src/dialogs/windows/select.c:158
-#: src/selection/linux/paste.c:85 src/selection/macos/paste.c:85
-#: src/selection/windows/paste.c:83 src/selection/windows/paste.c:123
+#: src/dialogs/darwin/select.c:51 src/dialogs/darwin/select.c:77
+#: src/selection/linux/paste.c:85 src/selection/windows/paste.c:83
+#: src/selection/windows/paste.c:123 src/selection/darwin/paste.c:85
 msgid "_Cancel"
 msgstr "_Cancelar"
 
@@ -114,7 +112,7 @@ msgstr "Erro na operação de impressão"
 
 #: src/dialogs/print/print.c:75
 msgid "The print settings should be stored."
-msgstr "Configuração de impressão deve ser armazenada"
+msgstr "Configuração de impressão deve ser armazenada."
 
 #: src/dialogs/print/print.c:80
 msgid ""
@@ -160,7 +158,7 @@ msgstr "Atividade já está na fila"
 
 #: src/dialogs/print/settingsdialog.c:243
 msgid "You can't add more than one acitivity with the same files."
-msgstr "Você não pode adicionar mais de uma operação com os mesmos arquivos"
+msgstr "Você não pode adicionar mais de uma operação com os mesmos arquivos."
 
 #: src/dialogs/print/settingsdialog.c:246
 msgid "Can't add activity"
@@ -397,7 +395,7 @@ msgstr "Detectar http:// ou https://"
 
 #: src/dialogs/settings/clipboard.c:175
 msgid "When set URLs selected with double click will be opened"
-msgstr "Quando ativo URLs selecionadas com duplo clique serão abertas."
+msgstr "Quando ativo URLs selecionadas com duplo clique serão abertas"
 
 #: src/dialogs/settings/clipboard.c:251
 msgid "Select options"
@@ -759,7 +757,7 @@ msgstr "Tabela de _Caracteres"
 
 #: src/dialogs/settings/host.c:562
 msgid "The EBCDIC host character set. "
-msgstr "A tabela de caracteres EBCDIC."
+msgstr "Tabela de caracteres EBCDIC definida."
 
 #: src/dialogs/settings/host.c:580
 msgid "Host settings"
@@ -864,11 +862,11 @@ msgstr "Caminho completo do arquivo remoto"
 
 #: src/filetransfer/activitylist.c:252
 msgid "Local file"
-msgstr "Arquivo local:"
+msgstr "Arquivo local"
 
 #: src/filetransfer/activitylist.c:261
 msgid "Remote file"
-msgstr "Arquivo remoto:"
+msgstr "Arquivo remoto"
 
 #: src/filetransfer/activitylist.c:383 src/filetransfer/v3270ft.c:200
 msgid "Load queue from file"
@@ -1030,7 +1028,7 @@ msgstr "Receber arquivo texto"
 
 #: src/filetransfer/tables.c:157
 msgid "Record Length"
-msgstr "Comprimento de registro:"
+msgstr "Comprimento de registro"
 
 #: src/filetransfer/tables.c:158
 msgid ""
@@ -1044,7 +1042,7 @@ msgstr ""
 
 #: src/filetransfer/tables.c:166
 msgid "Block size"
-msgstr "Tamanho do bloco:"
+msgstr "Tamanho do bloco"
 
 #: src/filetransfer/tables.c:167
 msgid ""
@@ -1088,7 +1086,7 @@ msgstr ""
 
 #: src/filetransfer/tables.c:194
 msgid "DFT B_uffer size"
-msgstr "Tamanho do b_uffer DFT:"
+msgstr "Tamanho do b_uffer DFT"
 
 #: src/filetransfer/tables.c:195
 msgid "Specifies the default buffer size for DFT IND$FILE file transfers."
@@ -1168,19 +1166,19 @@ msgstr "Skip this transfer, keep the file on queue."
 
 #: src/filetransfer/transfer.c:91
 msgid "Cancel transfer operation."
-msgstr "Cancelar transferência"
+msgstr "Cancelar transferência."
 
 #: src/filetransfer/v3270ft.c:332
 msgid "_Operation"
-msgstr "_Operação:"
+msgstr "_Operação"
 
 #: src/filetransfer/v3270ft.c:333
 msgid "_Local file"
-msgstr "Arquivo _local:"
+msgstr "Arquivo _local"
 
 #: src/filetransfer/v3270ft.c:334
 msgid "_Remote file"
-msgstr "Arquivo _remoto:"
+msgstr "Arquivo _remoto"
 
 #: src/filetransfer/v3270ft.c:370
 msgid "Get transfer queue from an external XML file"
@@ -1428,40 +1426,35 @@ msgstr ""
 "Tabela de callbacks para transferência de arquivos inválida, possível "
 "divergência de versão na lib3270"
 
-#: src/selection/linux/paste.c:77 src/selection/macos/paste.c:77
-#: src/selection/windows/paste.c:75
+#: src/selection/linux/paste.c:77 src/selection/windows/paste.c:75
+#: src/selection/darwin/paste.c:77
 msgid "Not the same terminal type"
 msgstr "O tipo de terminal é diferente"
 
 #: src/selection/linux/paste.c:81 src/selection/linux/paste.c:115
-#: src/selection/macos/paste.c:81 src/selection/macos/paste.c:115
 #: src/selection/windows/paste.c:79 src/selection/windows/paste.c:119
+#: src/selection/darwin/paste.c:81 src/selection/darwin/paste.c:115
 msgid "Can't paste"
 msgstr "Não é possivel colar"
 
 #: src/selection/linux/paste.c:86 src/selection/linux/paste.c:118
-#: src/selection/macos/paste.c:86 src/selection/macos/paste.c:118
 #: src/selection/windows/paste.c:84 src/selection/windows/paste.c:124
+#: src/selection/darwin/paste.c:86 src/selection/darwin/paste.c:118
 msgid "_Paste as text"
 msgstr "_Colar como texto"
 
-#: src/selection/linux/paste.c:116 src/selection/macos/paste.c:116
-#, fuzzy
+#: src/selection/linux/paste.c:116 src/selection/windows/paste.c:115
+#: src/selection/darwin/paste.c:116
 msgid "Unable to paste formatted data."
 msgstr "Incapaz de colar dados formatados."
 
-#: src/selection/linux/paste.c:117 src/selection/macos/paste.c:117
+#: src/selection/linux/paste.c:117 src/selection/darwin/paste.c:117
 msgid "None of the screens in the clipboard match with the current one."
 msgstr "Nenhuma das telas da área de transferência corresponde à atual."
 
 #: src/selection/text.c:186
 msgid "Can't paste text"
 msgstr "Não é possível colar texto"
-
-#: src/selection/windows/paste.c:115
-#, fuzzy
-msgid "Unable to paste formatted data"
-msgstr "Incapaz de colar dados formatados."
 
 #: src/terminal/accessible.c:100
 msgid "3270 screen"
@@ -1672,7 +1665,7 @@ msgstr "Reduzir"
 
 #: src/terminal/actions/table.c:214
 msgid "decrease the font size"
-msgstr "Diminui o tamanho da fonte"
+msgstr "diminui o tamanho da fonte"
 
 #: src/terminal/actions/table.c:224
 msgid "Fit best"
@@ -1965,6 +1958,9 @@ msgstr "_Arquivo"
 #: src/trace/tracewindow.c:125
 msgid "Save _As"
 msgstr "Salvar _Como"
+
+#~ msgid "Unable to paste formatted data"
+#~ msgstr "Incapaz de colar dados formatados"
 
 #~ msgid " and <b>%s</b> for %s."
 #~ msgstr " e <b>%s</b> para %s."
@@ -3812,13 +3808,13 @@ msgstr "Salvar _Como"
 #~ msgid ""
 #~ "The current candidate issuer certificate was rejected because its issuer "
 #~ "name and serial number was present and did not match the authority key "
-#~ "identifier of the current certificate. Only displayed when the -"
-#~ "issuer_checks option is set."
+#~ "identifier of the current certificate. Only displayed when the "
+#~ "-issuer_checks option is set."
 #~ msgstr ""
 #~ "The current candidate issuer certificate was rejected because its issuer "
 #~ "name and serial number was present and did not match the authority key "
-#~ "identifier of the current certificate. Only displayed when the -"
-#~ "issuer_checks option is set."
+#~ "identifier of the current certificate. Only displayed when the "
+#~ "-issuer_checks option is set."
 
 #~ msgid ""
 #~ "The current candidate issuer certificate was rejected because its "

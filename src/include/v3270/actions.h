@@ -108,7 +108,11 @@
 	//
 	// GAction wrapper for V3270 terminal widget.
 	//
+#ifndef __GI_SCANNER__
 	#define V3270_TYPE_ACTION				(V3270Action_get_type())
+#else
+	#define V3270_TYPE_ACTION				(v3270_action_get_type())
+#endif
 	#define V3270_ACTION(inst)				(G_TYPE_CHECK_INSTANCE_CAST ((inst), V3270_TYPE_ACTION, V3270Action))
 	#define V3270_ACTION_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), V3270_TYPE_ACTION, V3270ActionClass))
 	#define V3270_IS_ACTION(inst)			(G_TYPE_CHECK_INSTANCE_TYPE ((inst), V3270_TYPE_ACTION))
@@ -130,10 +134,18 @@
 
 		GObjectClass parent_class;
 
+		/* g-ir-compiler rejects a record nested inside a record. The scanner
+		 * sees the same two pointers without the anonymous struct.
+		 */
+#ifdef __GI_SCANNER__
+		GParamSpec * properties_state;
+		GParamSpec * properties_enabled;
+#else
 		struct {
 			GParamSpec * state;
 			GParamSpec * enabled;
 		} properties;
+#endif
 
 		void						  (*activate)(GAction *action, GVariant *parameter, GtkWidget *terminal);
 
@@ -156,7 +168,11 @@
 
 	} V3270ActionClass;
 
+#ifndef __GI_SCANNER__
 	LIB3270_EXPORT GType		  V3270Action_get_type(void) G_GNUC_CONST;
+#else
+	LIB3270_EXPORT GType		  v3270_action_get_type(void) G_GNUC_CONST;
+#endif
 	LIB3270_EXPORT GAction		* v3270_action_new();
 
 	LIB3270_EXPORT void			  v3270_action_set_terminal_widget(GAction *object, GtkWidget *widget);
@@ -189,7 +205,11 @@
 	//
 	// "Simple" action
 	//
+#ifndef __GI_SCANNER__
 	#define V3270_TYPE_SIMPLE_ACTION				(V3270SimpleAction_get_type())
+#else
+	#define V3270_TYPE_SIMPLE_ACTION				(v3270_simple_action_get_type())
+#endif
 	#define V3270_SIMPLE_ACTION(inst)				(G_TYPE_CHECK_INSTANCE_CAST ((inst), V3270_TYPE_SIMPLE_ACTION, V3270SimpleAction))
 	#define V3270_SIMPLE_ACTION_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), V3270_TYPE_SIMPLE_ACTION, V3270SimpleActionClass))
 	#define V3270_IS_SIMPLE_ACTION(inst)			(G_TYPE_CHECK_INSTANCE_TYPE ((inst), V3270_TYPE_SIMPLE_ACTION))
@@ -206,11 +226,17 @@
 		const gchar	* label;
 		const gchar	* tooltip;
 
+		/* See V3270ActionClass: keep this group flat for the scanner. */
+#ifdef __GI_SCANNER__
+		LIB3270_ACTION_GROUP group_id;
+		const void * group_listener;
+#else
 		// Lib3270 Action group
 		struct {
 			LIB3270_ACTION_GROUP id;
 			const void * listener;
 		} group;
+#endif
 
 		/// @brief Activation method.
 		void (*activate)(GAction *action, GVariant *parameter, GtkWidget *terminal);
@@ -224,7 +250,11 @@
 
 	} V3270SimpleActionClass;
 
-	GType V3270SimpleAction_get_type(void) G_GNUC_CONST;
+#ifndef __GI_SCANNER__
+	LIB3270_EXPORT GType V3270SimpleAction_get_type(void) G_GNUC_CONST;
+#else
+	LIB3270_EXPORT GType v3270_simple_action_get_type(void) G_GNUC_CONST;
+#endif
 
 	/// @brief Create an empty simple action.
 	LIB3270_EXPORT V3270SimpleAction * v3270_simple_action_new();

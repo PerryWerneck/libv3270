@@ -1,0 +1,2 @@
+option('gtk_doc', type: 'feature', value: 'auto', description: 'Build API documentation with gtk-doc')
+option('introspection', type: 'feature', value: 'auto', description: 'Build a GObject introspection typelib')

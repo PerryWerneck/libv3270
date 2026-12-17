@@ -60,7 +60,11 @@
 
 /*--[ V3270 Settings Widget ]------------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_SETTINGS     				(V3270Settings_get_type())
+#else
+ #define GTK_TYPE_V3270_SETTINGS     				(v3270_settings_get_type())
+#endif
  #define GTK_V3270_SETTINGS(obj)	    			(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_SETTINGS, V3270Settings))
  #define GTK_V3270_SETTINGS_CLASS(klass)	    	(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_SETTINGS, V3270SettingsClass))
  #define GTK_IS_V3270_SETTINGS(obj)			        (G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_SETTINGS))
@@ -86,7 +90,11 @@
 	void (*validity)(GtkWidget *, gboolean);
  } V3270SettingsClass;
 
+#ifndef __GI_SCANNER__
  LIB3270_EXPORT GType V3270Settings_get_type(void);
+#else
+ LIB3270_EXPORT GType v3270_settings_get_type(void);
+#endif
 
  LIB3270_EXPORT void v3270_settings_set_terminal_widget(GtkWidget *widget, GtkWidget *terminal);
  LIB3270_EXPORT GtkWidget * v3270_settings_get_terminal_widget(GtkWidget *widget);
@@ -109,7 +117,11 @@
 
 /*--[ V3270 Settings Dialog ]------------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_SETTINGS_DIALOG				(V3270SettingsDialog_get_type())
+#else
+ #define GTK_TYPE_V3270_SETTINGS_DIALOG				(v3270_settings_dialog_get_type())
+#endif
  #define GTK_V3270_SETTINGS_DIALOG(obj)	   			(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_SETTINGS_DIALOG, V3270SettingsDialog))
  #define GTK_V3270_SETTINGS_DIALOG_CLASS(klass)	    (G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_SETTINGS_DIALOG, V3270SettingsDialogClass))
  #define GTK_IS_V3270_SETTINGS_DIALOG(obj)			(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_SETTINGS_DIALOG))
@@ -119,7 +131,11 @@
  typedef struct _V3270SettingsDialog V3270SettingsDialog;
  typedef struct _V3270SettingsDialogClass V3270SettingsDialogClass;
 
+#ifndef __GI_SCANNER__
  LIB3270_EXPORT GType V3270SettingsDialog_get_type(void);
+#else
+ LIB3270_EXPORT GType v3270_settings_dialog_get_type(void);
+#endif
 
  LIB3270_EXPORT GtkWidget * v3270_settings_dialog_new();
  LIB3270_EXPORT void v3270_settings_dialog_set_terminal_widget(GtkWidget *widget, GtkWidget *terminal);

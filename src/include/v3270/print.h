@@ -38,7 +38,11 @@
 
 /*--[ Print Operation ]------------------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_PRINT_OPERATION				(V3270PrintOperation_get_type())
+#else
+ #define GTK_TYPE_V3270_PRINT_OPERATION				(v3270_print_operation_get_type())
+#endif
  #define GTK_V3270_PRINT_OPERATION(obj)				(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_PRINT_OPERATION, V3270PrintOperation))
  #define GTK_V3270_PRINT_OPERATION_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_PRINT_OPERATION, V3270PrintOperationClass))
  #define GTK_IS_V3270_PRINT_OPERATION(obj)			(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_PRINT_OPERATION))
@@ -50,7 +54,11 @@
 
 /*--[ Print Settings ]-------------------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  #define GTK_TYPE_V3270_PRINT_SETTINGS				(V3270PrintSettings_get_type())
+#else
+ #define GTK_TYPE_V3270_PRINT_SETTINGS				(v3270_print_settings_get_type())
+#endif
  #define GTK_V3270_PRINT_SETTINGS(obj)				(G_TYPE_CHECK_INSTANCE_CAST ((obj), GTK_TYPE_V3270_PRINT_SETTINGS, V3270PrintSettings))
  #define GTK_V3270_PRINT_SETTINGS_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), GTK_TYPE_V3270_PRINT_SETTINGS, V3270PrintSettingsClass))
  #define GTK_IS_V3270_PRINT_SETTINGS(obj)			(G_TYPE_CHECK_INSTANCE_TYPE ((obj), GTK_TYPE_V3270_PRINT_SETTINGS))
@@ -62,7 +70,11 @@
 
 /*--[ Prototipes ]-----------------------------------------------------------------------------------*/
 
+#ifndef __GI_SCANNER__
  LIB3270_EXPORT GType				  V3270PrintOperation_get_type(void);
+#else
+ LIB3270_EXPORT GType				  v3270_print_operation_get_type(void);
+#endif
  LIB3270_EXPORT GtkPrintOperation	* v3270_print_operation_new(GtkWidget *widget, LIB3270_CONTENT_OPTION mode);
 
  LIB3270_EXPORT void				  v3270_print_operation_apply_settings(GtkPrintOperation *operation, GtkWidget *settings);
@@ -83,7 +95,11 @@
  LIB3270_EXPORT gboolean			  v3270_font_selection_set_family(GtkWidget *widget, const gchar *fontname);
  LIB3270_EXPORT gchar		 		* v3270_font_selection_get_family(GtkWidget *widget);
 
+#ifndef __GI_SCANNER__
  LIB3270_EXPORT GType				  V3270PrintSettings_get_type(void);
+#else
+ LIB3270_EXPORT GType				  v3270_print_settings_get_type(void);
+#endif
  LIB3270_EXPORT GtkWidget			* V3270_print_settings_new(GtkWidget *widget);
  LIB3270_EXPORT GtkWidget			* V3270_print_settings_new_from_operation(GtkPrintOperation *operation);
 

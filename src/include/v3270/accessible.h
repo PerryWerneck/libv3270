@@ -30,6 +30,7 @@
  #pragma once
 
  #include <gtk/gtk.h>
+ #include <lib3270.h>
 
  G_BEGIN_DECLS
 
@@ -65,8 +66,8 @@
   GtkAccessibleClass parent_class;
  };
 
- GType v3270_accessible_get_type(void);
+ LIB3270_EXPORT GType v3270_accessible_get_type(void);
 
- void v3270_acessible_set_state(GtkAccessible *obj, LIB3270_MESSAGE id);
+ LIB3270_EXPORT void v3270_acessible_set_state(GtkAccessible *obj, LIB3270_MESSAGE id);
 
  G_END_DECLS

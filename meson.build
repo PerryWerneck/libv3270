@@ -20,7 +20,7 @@
 project(
 	'libv3270', 
 	['c'],
-	version: '5.5.0',
+	version: '5.5.1',
 	license: 'GPL-3.0-or-later',
 	 default_options : [ 'buildtype=release' ],
 )
@@ -48,6 +48,7 @@ compiler_flags = [
   '-pthread',
   '-fPIC',
   '-DHAVE_CONFIG_H=1',
+  '-Wno-deprecated-declarations',
   '-Wno-deprecated-declarations',
   '-DBUILD_DATE='+time_epoch,
 ]
@@ -83,15 +84,20 @@ subdir('po')
 #
 # Dependencies
 #
-lib3270 = dependency('lib3270', fallback: [ 'lib3270', 'dynamic_library' ])
+lib3270 = dependency(
+	'lib3270', 
+	version:  ['>= 5.0', '< 5.6'],
+	fallback: [ 'lib3270', 'dynamic_library' ]
+)
+
 m_dep = cc.find_library('m', required: false)
+gtk = dependency('gtk+-3.0')
+gmodule = dependency('gmodule-2.0')
 
 lib_deps = [
 	lib3270,
-	dependency('glib-2.0'),
-	dependency('gtk+-3.0'),
-	dependency('gmodule-2.0'),
-	dependency('gdk-3.0'),
+	gtk,
+	gmodule,
 	m_dep,
 ]
 
@@ -237,38 +243,20 @@ lib_src = [
 	'src/trace/text.c',
 	'src/trace/trace.c',
 	'src/trace/tracewindow.c',
+	'src/dialogs/' + host_machine.system() + '/select.c',
+	'src/selection/' + host_machine.system() + '/copy.c',
+	'src/selection/' + host_machine.system() + '/paste.c',
+	'src/terminal/' + host_machine.system() + '/init.c',
+	'src/terminal/' + host_machine.system() + '/iosource.c',
+	'src/introspection.c',
 ]
 
 if host_machine.system() == 'windows'
   lib_src += [
-	'src/dialogs/windows/select.c',
-	'src/selection/windows/copy.c',
-	'src/selection/windows/paste.c',
-	'src/terminal/windows/init.c',
-	'src/terminal/windows/iosource.c',
 	'src/terminal/windows/registry.c',
   ]
 endif
 
-if host_machine.system() == 'linux'
-  lib_src += [
-	'src/dialogs/linux/select.c',
-	'src/terminal/linux/init.c',
-	'src/terminal/linux/iosource.c',
-	'src/selection/linux/copy.c',
-	'src/selection/linux/paste.c',
-  ]
-endif
-
-if host_machine.system() == 'darwin'
-  lib_src += [
-	'src/terminal/macos/init.c',
-	'src/terminal/macos/iosource.c',
-	'src/dialogs/macos/select.c',
-	'src/selection/macos/copy.c',
-	'src/selection/macos/paste.c',
-  ]
-endif
 
 #
 # Gnome
@@ -338,7 +326,7 @@ if host_machine.system() == 'windows'
     name: meson.project_name(),
     description: project_description,
     variables: pkg_variables,
-    requires: [ 'lib3270' ],
+    requires: [ 'lib3270', gtk, gmodule ],
     libraries: [ '-lv3270.dll' ]
   )
 
@@ -348,7 +336,7 @@ else
     name: meson.project_name(),
     description: project_description,
     variables: pkg_variables,
-    requires: [ 'lib3270' ],
+    requires: [ 'lib3270', gtk, gmodule ],
     libraries: [ '-lv3270' ]
   )
 
@@ -535,4 +523,68 @@ install_data(
 	'conf/colors.conf',
 	install_dir: get_option('datadir') + '/' + lib3270.get_variable('product_name')
 )
+
+#
+# GObject introspection and gtk-doc.
+# Both need to run the built library, so they are skipped for cross builds.
+#
+v3270_gir_built = false
+
+if not meson.is_cross_build()
+
+  gir_dep = dependency('gobject-introspection-1.0', required: get_option('introspection'))
+  if gir_dep.found()
+    python3 = find_program('python3', required: true)
+    v3270_gir = gnome.generate_gir(
+      dynamic,
+      sources: [
+        'src/include/v3270.h',
+        'src/include/v3270/actions.h',
+        'src/include/v3270/accessible.h',
+        'src/include/v3270/colorscheme.h',
+        'src/include/v3270/dialogs.h',
+        'src/include/v3270/filetransfer.h',
+        'src/include/v3270/ftprogress.h',
+        'src/include/v3270/print.h',
+        'src/include/v3270/security.h',
+        'src/include/v3270/selection.h',
+        'src/include/v3270/settings.h',
+        'src/include/v3270/settings/url.h',
+        'src/include/v3270/toggle.h',
+        'src/include/v3270/tools.h',
+        'src/include/v3270/trace.h',
+      ],
+      namespace: 'V3270',
+      nsversion: libversion,
+      identifier_prefix: 'V3270',
+      symbol_prefix: 'v3270',
+      includes: 'Gtk-3.0',
+      header: 'v3270.h',
+      export_packages: meson.project_name(),
+      install: true,
+      extra_args: [
+        '--identifier-filter-cmd=@0@ @1@'.format(
+          python3.full_path(),
+          meson.project_source_root() / 'docs/reference/identifier-filter.py',
+        ),
+      ],
+    )
+    v3270_gir_built = true
+  endif
+
+  gtkdoc_scan = find_program('gtkdoc-scan', required: get_option('gtk_doc'))
+  if gtkdoc_scan.found()
+    subdir('docs/reference')
+  endif
+
+else
+
+  if get_option('introspection').enabled()
+    error('GObject introspection cannot be cross-compiled')
+  endif
+  if get_option('gtk_doc').enabled()
+    error('gtk-doc cannot be cross-compiled')
+  endif
+
+endif
 
